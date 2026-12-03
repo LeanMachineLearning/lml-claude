@@ -62,7 +62,8 @@ key (`MXJ26`). `tools.md` says where each tool comes from.
    imports of `comparator/Solution.lean` and the table of `comparator/README.md`. The template's
    `scripts/make-challenges.py` runs challenge-gen, which it clones and builds for the project's
    toolchain (see `tools.md`). Check: `python3 scripts/make-challenges.py`, `lake build
-   Comparator`, then one `scripts/comparator-verify.sh --insecure <config>`.
+   Comparator`, then one `scripts/comparator-verify.sh <config>` (sandboxed with `bwrap`; see
+   `tools.md`).
 7. **First push.** Commit. If the repository is on GitHub, push, and check that the CI workflow
    goes green: build, lint, pins, `ForLMLExplore/` rules, `mk_all --check`, comparator build, and on
    `main` the referee site, literature links and blueprint deployment. A public repository also

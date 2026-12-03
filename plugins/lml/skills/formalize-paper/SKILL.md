@@ -405,7 +405,7 @@ Comparator, whenever a headline statement or a definition in its closure changes
 ```
 python3 scripts/make-challenges.py     # challenge-gen: imports LMLExplore, copies the project's defs
 lake build Comparator                  # no --wfail: "uses sorry" warnings are expected here
-scripts/comparator-verify.sh --insecure   # 10–15 min; in a session, only when asked; run detached
+scripts/comparator-verify.sh           # lake comparator, sandboxed: ~1 min per config; ask first
 ```
 
 Detached long runs: `setsid nohup … > log 2>&1 &` (background Bash has a ten-minute cap), and

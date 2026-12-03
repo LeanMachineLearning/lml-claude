@@ -49,10 +49,16 @@
   needs a TeX distribution with `xelatex` and `latexmk`, and plasTeX for the web build.
 - **checkdecls**: https://github.com/PatrickMassot/checkdecls — lake dependency behind
   `lake exe checkdecls blueprint/lean_decls`.
-- **comparator**: https://github.com/leanprover/comparator, with
-  https://github.com/leanprover/lean4export (both cloned and built automatically by
-  `scripts/comparator-verify.sh` into `~/.cache/<Name>/comparator-tools`) and the landrun
-  sandbox https://github.com/Zouuup/landrun (required unless `--insecure`).
+- **comparator**: built into Lean since v4.35.0 as `lake comparator` (`lake comparator --help`);
+  the standalone https://github.com/leanprover/comparator is deprecated, and its lean4export no
+  longer builds on v4.37.0-rc1. `scripts/comparator-verify.sh` runs `lake comparator --config
+  comparator/<name>.json` for each config, inside its bubblewrap sandbox (`bwrap`, Linux, with
+  unprivileged user namespaces or setuid root), about a minute per config. `--insecure` passes
+  `--inadvisably-no-sandbox`, for CI and machines without `bwrap`; in a session the auto-mode
+  classifier refuses it, so run the sandboxed form. `scripts/finished.sh` uses the sandbox
+  whenever `bwrap` is installed. A repository made before lml-paper-template `5ae6f41` still
+  clones the standalone comparator and fails at the end of phase 2: copy
+  `scripts/comparator-verify.sh` and `scripts/finished.sh` from the template.
 - **formalization.yaml**: https://github.com/mathlib-initiative/formalization.yaml — schema and
   field documentation; the file's header links the schema for editor validation.
 - **CI actions** (`.github/workflows/`): `leanprover/lean-action` (build),
@@ -88,6 +94,12 @@ questions. In the editor, use VS Code with the Lean 4 extension.
 - Blueprint LaTeX: brace subscripts of macros under unicode-math (`_{\R}`), wrap math in
   headings with `\texorpdfstring`, no `enumitem` (plasTeX), `\^{}` inside `\texttt`.
 - `leanblueprint web` reuses the bibliography of the PDF build: always build the PDF first.
+- The website deploys only on a push to `main`: a `workflow_dispatch` run of CI skips the upload
+  and the deployment, and a newer push cancels the running build. "No artifacts named
+  github-pages" is the deploy-pages race of actions/deploy-pages#451; lml-paper-template `2cf2b0f`
+  waits and retries, and older repositories need its `.github/workflows/paper.yml`. Re-running a
+  failed deploy job uploads a second artifact and fails with "Multiple artifacts": push a commit
+  instead. (Vovk2021EValues, 2026-12-03)
 - Comparator compares every constant in the closure of a headline statement structurally, by
   name, and the challenge is a single module while the project is many. This concerns the
   project's definitions, which the challenge copies; LMLExplore's are imported. Lean abstracts each
