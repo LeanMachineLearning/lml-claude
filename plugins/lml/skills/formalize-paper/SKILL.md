@@ -96,7 +96,8 @@ arguments go to `lake build`: it fetches Mathlib's and Tau Ceti's prebuilt files
    about the same total; and each runs its own Lean builds, so memory use grows with their number.
    Write the answer to `.tauceti/agents` (`scripts/formalize.sh --agents N` changes it later).
    Then tell the user that the rest can run unattended: `scripts/formalize.sh`, in a terminal or
-   tmux, outside the agent session. Phase 2 can also go on in a session, by the same rules.
+   tmux, outside the agent session, and `scripts/formalize.sh ui` follows it in the browser. Phase
+   2 can also go on in a session, by the same rules.
 4. **Phase 2, proofs, blueprint-driven.** Before attacking a large target, expand the blueprint
    into a sequence of small labelled lemmas with `\uses`. Then formalize one coherent area at a
    time (a whole prerequisite chapter), not scattered one-step lemmas. Prove the general
